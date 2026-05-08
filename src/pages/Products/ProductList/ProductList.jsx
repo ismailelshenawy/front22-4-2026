@@ -14,7 +14,30 @@ function ProductList() {
   const [searchTerm, setSearchTerm] = useState("");
 
 
+function handleDelete(productId) {
 
+  const confirmDelete = window.confirm("هل أنت متأكد من حذف المنتج؟");
+
+  if (!confirmDelete) return;
+
+  axios
+    .delete(`http://localhost:5000/api/products/${productId}`)
+    .then(function () {
+
+      // نحذف من الواجهة مباشرة
+      const updatedProducts = products.filter(function (p) {
+        return p._id !== productId;
+      });
+
+      setProducts(updatedProducts);
+
+    })
+    .catch(function (err) {
+      console.error(err);
+      alert("حدث خطأ أثناء الحذف");
+    });
+
+}
 /*
 ========================================
 دالة بناء رابط الصورة
@@ -340,7 +363,7 @@ onClick={()=>toggleShowCost(product._id)}
 تفاصيل
 </button>
 
-<button className="btn btn-sm btn-outline-danger">
+<button className="btn btn-sm btn-outline-danger" onClick={()=>handleDelete(product._id)}>
 حذف
 </button>
 
