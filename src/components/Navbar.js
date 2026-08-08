@@ -64,6 +64,9 @@ function AppNavbar() {
             <Nav.Link as={NavLink} to="/customers/add">
               ➕ إضافة عميل
             </Nav.Link>
+            <Nav.Link as={NavLink} to="/login">
+            تسجيل الدخول
+            </Nav.Link>
 
           </Nav>
         </Navbar.Collapse>
