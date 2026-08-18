@@ -10,10 +10,17 @@ import { Container, Nav, Navbar } from 'react-bootstrap';
 
 // نستورد NavLink من react-router-dom علشان الروابط تبقى "روابط داخلية" بدون إعادة تحميل الصفحة
 // NavLink بنعطيه ميزة انه يقدر يحدد لو الراوت نشط (active) وبكده نقدر نميز العنصر في الـ UI
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 // هذا هو المكوّن نفسه — دالة ترجع JSX يمثل الـ Navbar
 function AppNavbar() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+  // دالة لتسجيل الخروج 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
   return (
     // <Navbar> هو الحاوية الأساسية لشريط التنقل
     // bg="dark" variant="dark" => يعطي لون خلفية داكن ونص فاتح
@@ -64,9 +71,16 @@ function AppNavbar() {
             <Nav.Link as={NavLink} to="/customers/add">
               ➕ إضافة عميل
             </Nav.Link>
-            <Nav.Link as={NavLink} to="/login">
-            تسجيل الدخول
-            </Nav.Link>
+            {!token && (
+              <Nav.Link as={NavLink} to="/login">
+                تسجيل الدخول
+              </Nav.Link>
+            )}
+            {token && (
+            <Nav.Link onClick={handleLogout}>
+    تسجيل الخروج
+  </Nav.Link>
+)}
 
           </Nav>
         </Navbar.Collapse>
